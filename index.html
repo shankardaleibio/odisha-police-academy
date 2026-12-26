@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a35">
+<meta name="description" content="Odisha Police Academy — bilingual Constable preparation, GK, GS, current affairs, computer awareness and mock tests.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<title>Odisha Police Academy</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="crest">ଓ</span><span><b>ODISHA POLICE ACADEMY</b><small>CONSTABLE PREPARATION • ODISHA</small></span></a>
+  <div class="top-actions"><button id="langBtn" class="ghost">ଓଡ଼ିଆ</button><button id="installBtn" class="primary small" hidden>Install</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">YOUR DAILY PREPARATION PARTNER</span><h1>Prepare with purpose.<br><em>Serve with pride.</em></h1><p>Odisha GK, General Studies, current affairs, computer literacy and exam-style practice — in Odia and English.</p><div class="hero-actions"><button class="primary" data-go="practice">Start practice <span>→</span></button><button class="secondary" data-go="current">Today's updates</button></div></div>
+  <div class="hero-mark"><div class="orbit"></div><div class="shield">ଓ<br><small>ODISHA</small></div><div class="hero-stat"><b>01</b><span>DAY AT A TIME</span></div></div>
+</section>
+<section class="stats">
+  <article><span>QUESTION BANK</span><b id="qCount">—</b><small>Practice questions</small></article>
+  <article><span>YOUR ACCURACY</span><b id="accuracy">0%</b><small>Across completed tests</small></article>
+  <article><span>STUDY STREAK</span><b id="streak">0 days</b><small>Keep showing up</small></article>
+  <article><span>LAST SYNC</span><b id="lastSync">—</b><small>Current affairs feed</small></article>
+</section>
+<nav class="tabs" aria-label="Main sections">
+<button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="study">Study</button><button class="tab" data-tab="current">Current affairs</button><button class="tab" data-tab="practice">Mock tests</button><button class="tab" data-tab="progress">My progress</button><button class="tab" data-tab="admin">Admin</button>
+</nav>
+<section id="home" class="panel active">
+  <div class="section-head"><div><span class="eyebrow">LEARNING DASHBOARD</span><h2>Pick up where you left off</h2></div><span class="live-dot">● DAILY STUDY</span></div>
+  <div class="feature-grid">
+    <button class="feature-card odisha" data-go="study" data-subject="Odisha GK"><span class="feature-icon">ଓ</span><span class="card-tag">STATE SPECIAL</span><b>Odisha GK</b><small>History • Geography • Culture • Polity</small><span class="card-arrow">Explore ↗</span></button>
+    <button class="feature-card science" data-go="study" data-subject="General Studies"><span class="feature-icon">⚛</span><span class="card-tag">CONCEPTS</span><b>General Studies</b><small>History • Science • Economy • Civics</small><span class="card-arrow">Explore ↗</span></button>
+    <button class="feature-card computer" data-go="study" data-subject="Computer Awareness"><span class="feature-icon">⌘</span><span class="card-tag">DIGITAL LITERACY</span><b>Computer Awareness</b><small>Hardware • Internet • Office • Security</small><span class="card-arrow">Explore ↗</span></button>
+    <button class="feature-card current" data-go="current"><span class="feature-icon">◷</span><span class="card-tag">UPDATED FEED</span><b>Current Affairs</b><small>Official releases and important updates</small><span class="card-arrow">Read updates ↗</span></button>
+  </div>
+  <div class="two-col">
+    <div class="surface"><div class="section-head compact"><div><span class="eyebrow">QUICK REVISION</span><h3>Today's study targets</h3></div></div><div class="target-list"><label><input type="checkbox" data-target="gk"> <span>Revise Odisha GK</span></label><label><input type="checkbox" data-target="gs"> <span>Read one GS topic</span></label><label><input type="checkbox" data-target="ca"> <span>Review current affairs</span></label><label><input type="checkbox" data-target="test"> <span>Attempt a practice test</span></label></div></div>
+    <div class="surface exam-card"><span class="eyebrow">EXAM FORMAT</span><h3>Common written examination</h3><div class="exam-numbers"><div><b>100</b><small>Questions</small></div><div><b>100</b><small>Marks</small></div><div><b>120</b><small>Minutes</small></div></div><p>As stated in the applicable recruitment notification. Wrong answer penalty: 0.25 mark. Always verify the latest official notice.</p><a href="https://police.odisha.gov.in/en/sun/homepage/join-as-constable" target="_blank" rel="noopener">Official Odisha Police recruitment page ↗</a></div>
+  </div>
+</section>
+<section id="study" class="panel">
+  <div class="section-head"><div><span class="eyebrow">BUILD YOUR FOUNDATION</span><h2>Study library</h2><p class="muted">Short notes and topic-wise revision. Content is expandable from the admin panel.</p></div></div>
+  <div class="filters"><input id="studySearch" placeholder="Search topics..." aria-label="Search topics"><select id="subjectFilter"><option value="all">All subjects</option><option>Odisha GK</option><option>General Studies</option><option>Computer Awareness</option><option>Odia Language</option><option>English Language</option><option>Reasoning & Aptitude</option></select></div>
+  <div id="studyList" class="study-list"></div>
+</section>
+<section id="current" class="panel">
+  <div class="section-head"><div><span class="eyebrow">NEWS THAT MATTERS</span><h2>Current affairs desk</h2><p class="muted">Collected from configured public feeds. Open the original source before memorising facts.</p></div><button id="refreshFeed" class="secondary small">↻ Refresh</button></div>
+  <div class="feed-notice">Automatic updates run on GitHub Actions every day. This feed may contain general government releases; exam relevance should be reviewed before adding them to revision notes.</div>
+  <div id="feedList" class="feed-list"></div>
+</section>
+<section id="practice" class="panel">
+  <div class="section-head"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h2>Practice & mock tests</h2><p class="muted">Correct: +1 • Incorrect: −0.25 • Unattempted: 0 (demo scoring; verify the current notification).</p></div></div>
+  <div class="test-launch">
+    <div><span class="eyebrow">QUICK PRACTICE</span><h3>Topic-wise quiz</h3><p>Choose a subject and answer a focused set of questions.</p><select id="quizSubject"><option value="all">All subjects</option><option>Odisha GK</option><option>General Studies</option><option>Computer Awareness</option><option>Odia Language</option><option>English Language</option><option>Reasoning & Aptitude</option></select><button id="startQuiz" class="primary">Start 10-question quiz →</button></div>
+    <div class="test-visual"><div class="big-number">10<span>Q</span></div><span>LEARN • ATTEMPT • IMPROVE</span></div>
+  </div>
+  <div class="mock-row"><div><b>Constable mock test</b><small>Full-pattern practice • 100 questions when the bank contains enough questions</small></div><button id="startMock" class="secondary">Start mock →</button></div>
+  <div id="quizArea" class="quiz-area" hidden></div>
+</section>
+<section id="progress" class="panel">
+  <div class="section-head"><div><span class="eyebrow">YOUR CONSISTENCY</span><h2>Progress report</h2><p class="muted">Saved on this device. Clearing browser data will remove local progress.</p></div><button id="resetProgress" class="ghost danger">Reset progress</button></div>
+  <div class="progress-grid"><div class="surface"><span class="eyebrow">COMPLETED TESTS</span><b id="testsDone" class="progress-big">0</b></div><div class="surface"><span class="eyebrow">TOTAL QUESTIONS</span><b id="attempted" class="progress-big">0</b></div><div class="surface"><span class="eyebrow">AVERAGE SCORE</span><b id="avgScore" class="progress-big">0%</b></div></div>
+  <div class="surface"><h3>Recent attempts</h3><div id="historyList" class="history-list">No tests completed yet.</div></div>
+</section>
+<section id="admin" class="panel">
+  <div class="section-head"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h2>Admin workspace</h2><p class="muted">Local admin tools for managing this browser's question bank and notes.</p></div><span class="local-badge">LOCAL ONLY</span></div>
+  <div class="admin-warning">This static GitHub Pages admin is not a secure multi-user CMS. Changes are saved only in this browser. Do not enter passwords, private data or API keys here. For shared updates, edit the repository data files and publish them through GitHub.</div>
+  <div class="admin-grid">
+    <form id="questionForm" class="surface"><h3>Add a question</h3><label>Subject<select id="newSubject"><option>Odisha GK</option><option>General Studies</option><option>Computer Awareness</option><option>Odia Language</option><option>English Language</option><option>Reasoning & Aptitude</option></select></label><label>Question (English)<textarea id="newQuestion" required></textarea></label><label>Question (Odia)<textarea id="newQuestionOr" placeholder="Optional Odia translation"></textarea></label><div class="option-grid"><label>Option A<input id="opt0" required></label><label>Option B<input id="opt1" required></label><label>Option C<input id="opt2" required></label><label>Option D<input id="opt3" required></label></div><label>Correct option<select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Explanation<textarea id="explanation"></textarea></label><button class="primary" type="submit">Save question on this device</button></form>
+    <div class="surface"><h3>Data tools</h3><p class="muted">Export your locally added questions as JSON, or import a prepared question file.</p><button id="exportData" class="secondary full">Export local questions</button><label class="file-label">Import question JSON<input type="file" id="importData" accept="application/json"></label><div class="admin-metrics"><b id="localQuestions">0</b><span>Local questions added</span></div><hr><h3>Update workflow</h3><p class="muted">Daily feed collection is handled by <code>.github/workflows/update-content.yml</code>. Use the GitHub Actions tab to run it manually.</p><a href="https://github.com/shankardaleibio/odisha-police-academy/actions" target="_blank" rel="noopener">Open repository Actions ↗</a></div>
+  </div>
+</section>
+</main>
+<footer><div><b>ODISHA POLICE ACADEMY</b><p>Independent learning resource. Not affiliated with Odisha Police or any recruiting authority.</p></div><div class="footer-links"><a href="https://police.odisha.gov.in/en/sun/homepage/join-as-constable" target="_blank" rel="noopener">Official recruitment</a><a href="https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1" target="_blank" rel="noopener">PIB RSS</a><a href="https://cm.odisha.gov.in/" target="_blank" rel="noopener">Odisha CM</a></div></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="./app.js" defer></script>
+</body></html>
